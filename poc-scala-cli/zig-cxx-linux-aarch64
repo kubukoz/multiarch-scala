@@ -1,0 +1,5 @@
+#!/bin/sh
+# Drop-in clang++ replacement that cross-compiles to linux-aarch64 via zig.
+# Mirrors ZigCross.clangPPWrapper from the sbt plugin.
+# glibc pinned to 2.42 — see zig-cc-linux-aarch64 for why.
+exec zig c++ -target aarch64-linux-gnu.2.42 "$@"

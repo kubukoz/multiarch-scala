@@ -1,0 +1,8 @@
+#!/bin/sh
+# Drop-in clang replacement that cross-compiles to linux-aarch64 via zig.
+# Mirrors ZigCross.clangWrapper from the sbt plugin.
+#
+# The glibc version is pinned to 2.42 to match the nixpkgs-built static
+# dependency libs (openssl/zlib/zstd/idn2), which reference glibc 2.38+ symbols
+# like __isoc23_strtol. zig must provide a glibc stub at least that new.
+exec zig cc -target aarch64-linux-gnu.2.42 "$@"
